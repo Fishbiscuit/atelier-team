@@ -2,20 +2,26 @@
 
 Give a team of Pi Roam agents a painting brief. Watch them sketch, trade feedback and paint together on one canvas.
 
-[![Four Pi artists painting the Mona Lisa in Cubism](examples/mona-cubism.jpg)](https://github.com/Fishbiscuit/atelier-team/releases/download/v0.1.0/Mona-Lisa-Cubism-Launch.mp4)
+[![Four Pi artists painting the Mona Lisa in Cubism](examples/mona-cubism.jpg)](https://github.com/Fishbiscuit/atelier-team/releases/download/v0.1.1/Atelier-Team-Mona-Lisa.mp4)
 
-[Watch the Mona Lisa recording](https://github.com/Fishbiscuit/atelier-team/releases/download/v0.1.0/Mona-Lisa-Cubism-Launch.mp4) · [How the team paints](#how-the-team-paints) · [Customize with Pi](#customize-with-pi)
+[Watch the Mona Lisa recording](https://github.com/Fishbiscuit/atelier-team/releases/download/v0.1.1/Atelier-Team-Mona-Lisa.mp4) · [How the team paints](#how-the-team-paints) · [Customize with Pi](#customize-with-pi)
 
 Four artists sketched the portrait and painted 184,996 strokes across 817 shared frames. The clip speeds up the brushwork and skips planning pauses.
 
 ## Install
 
-Start [Pi Roam](https://pi.dev/roam) 1.10.0 on macOS or Linux. Connect a tool-capable vision model in Pi and confirm it answers a normal message. Run as the owner of your own Pi. Leave the built-in Coding, Sessions, Files and Agent to agent plugins enabled.
+[Pi Roam](https://pi.dev/roam) runs on Windows, macOS and Linux. Use the macOS desktop app or open your Pi server in a browser.
 
-Review the source, then install the tagged release.
+**Windows** — Install the [Pi Roam server for Windows](https://pi.dev/download) if needed. Run the plugin commands in PowerShell on the computer hosting Pi. Use the local machine in Pi. SSH hosts are unavailable on Windows.
+
+Connect a tool-capable vision model in Pi and confirm it answers a normal message. Run as the owner of your own Pi. Leave the built-in Coding, Sessions, Files and Agent to agent plugins enabled.
+
+Save any active painting before changing plugins. Review the source, then install the tagged release.
+
+**Upgrading from the v0.1.0 Git tag?** Run `pi-roam plugin remove git:github.com/Fishbiscuit/atelier-team@v0.1.0` first. Skip this step for a fresh install. If you installed from a local folder, back up any customizations and update that folder instead.
 
 ```sh
-pi-roam plugin install git:github.com/Fishbiscuit/atelier-team@v0.1.0
+pi-roam plugin install git:github.com/Fishbiscuit/atelier-team@v0.1.1
 ```
 
 For a named Pi, add `--pi NAME` immediately after `pi-roam`. To edit the plugin with Pi, use a local copy instead. Unzip the release into a permanent folder and run these commands in the folder containing `plugin.json`.
@@ -85,7 +91,7 @@ Choose Vector and try **Night crossing**. The artists draw paths on an 800 × 60
 
 ## What runs
 
-- Each run creates a private Coding project with a fresh Agent to agent network. Sessions share that project with open inboxes inside its network and work in separate Pi scratch folders. The project uses /tmp as its default folder. The app never writes coordination files.
+- Each run creates a private Coding project with a fresh Agent to agent network. Sessions share that project with open inboxes inside its network and work in separate Pi scratch folders. Pi creates a separate scratch folder on the server for each painting, Art Director conversation and customization project. The app never writes coordination files.
 - In vector mode the plugin gives each session one initial brief. Agents use Pi’s native send tool. The page reads Pi’s sender metadata, shows incoming messages, and draws JSON paths from finished model turns in layer order. The lead’s accents sit above the others. Replays animate the paths in arrival order. Pointers are derived from the paths. The timelapse records the canvas only, without chat or pointers.
 - This is trusted plugin code. A private project limits sharing. It does not sandbox the models. Use a dedicated Pi with only the tools you trust. Use trusted briefs and images. An uploaded reference is resized to a JPEG up to 1200 pixels and uploaded to each session for its provider. Never include secrets.
 - Stop team requests cancellation for the new sessions. The studio times out after ten minutes for every four artists, rounded up, in brush modes and five minutes in vector mode. Check Coding if disconnected. Sessions and attachments remain on your Pi, including incomplete attempts. Removing the plugin does not remove them.
@@ -94,7 +100,7 @@ Choose Vector and try **Night crossing**. The artists draw paths on an 800 × 60
 
 If the model rejects a request, test it in a normal chat on this same Pi. For ChatGPT sign-in choose a supported **OpenAI Codex** model. A listed model can still be unavailable to your account. Atelier repairs missing array brackets before a closing brace and checks every assignment. If a plan still fails validation, the coordinator retries in plain text in groups of up to five artists. If the team stalls, inspect each named session for tool permissions, failed messages or malformed JSON. Use a model that can call Pi tools and follow structured output instructions. A human session invite is unnecessary.
 
-Video needs canvas capture and MediaRecorder. Use Pi in a desktop browser if the native client does not support downloads. For development run `npm test` with Node 22+, then `pi-roam apply` after local changes. To uninstall, run `pi-roam plugin sources`, then `pi-roam plugin remove SOURCE` with the source shown and the same profile flag as at install.
+Video needs canvas capture and MediaRecorder. Use Pi in a desktop browser if the native client does not support downloads. For development run `npm test` with Node 22+. To test project creation, install the development dependencies with Node 26.15.1+ and run `npm run test:pi`. Run `pi-roam apply` after local changes. To uninstall, run `pi-roam plugin sources`, then `pi-roam plugin remove SOURCE` with the source shown and the same profile flag as at install.
 
 ## Example results
 
