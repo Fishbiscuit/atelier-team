@@ -24,7 +24,7 @@ jobs:
         shell: pwsh
         run: |
           $pi = Join-Path $env:RUNNER_TEMP 'Atelier Test Pi'
-          $plugin = Join-Path $env:RUNNER_TEMP 'Atelier Team'
+          $plugin = Join-Path $env:RUNNER_TEMP 'atelier-team'
           New-Item -ItemType Directory -Path $plugin | Out-Null
           git archive HEAD -o "$plugin.zip"
           Expand-Archive -LiteralPath "$plugin.zip" -DestinationPath $plugin

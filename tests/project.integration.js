@@ -14,7 +14,7 @@ test("Pi places painting and private projects on the host filesystem", async (t)
   // The SDK includes built-in plugins. Pi forbids nested plugins, so load
   // the same top-level runtime files in a clean folder outside node_modules.
   const source = fileURLToPath(new URL("../", import.meta.url));
-  const root = await mkdtemp(join(tmpdir(), "Atelier Team "));
+  const root = await mkdtemp(join(tmpdir(), "atelier-team-"));
   t.after(() => rm(root, { recursive: true, force: true }));
   for (const file of await readdir(source, { withFileTypes: true })) {
     if (file.isFile() && /\.(js|tsx?|css|json)$/.test(file.name))
