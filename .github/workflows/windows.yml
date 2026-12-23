@@ -20,3 +20,22 @@ jobs:
       - run: npm exec --offline -- pi-roam plugin check .
       - name: Create painting, director and customization projects in Pi
         run: npm run test:pi
+      - name: Install on a clean Windows Pi
+        shell: pwsh
+        run: |
+          $pi = Join-Path $env:RUNNER_TEMP 'Atelier Test Pi'
+          $plugin = Join-Path $env:RUNNER_TEMP 'Atelier Team'
+          New-Item -ItemType Directory -Path $plugin | Out-Null
+          git archive HEAD -o "$plugin.zip"
+          Expand-Archive -LiteralPath "$plugin.zip" -DestinationPath $plugin
+          $cli = Resolve-Path node_modules/.bin/pi-roam.cmd
+          try {
+            & $cli --dir $pi start > $null
+            if ($LASTEXITCODE) { throw "Startup failed" }
+            & $cli --dir $pi plugin install $plugin --yes
+            if ($LASTEXITCODE) { throw "Install failed" }
+            $installed = & $cli --dir $pi plugin list
+            if (!($installed -match 'fishbiscuit\.studio\s+on\s+.*0\.1\.1')) { throw "Plugin not active" }
+          } finally {
+            & $cli --dir $pi stop
+          }

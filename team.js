@@ -331,7 +331,7 @@ export async function direct(host, model, session, prompt, signal) {
   );
 }
 
-export async function createProject(ctx, model, name) {
+async function createProject(ctx, model, name) {
   const root = await access(ctx, PI_WORKSPACE);
   const folders = await ctx.get(ProjectFolders, {});
   const folder = await folders.create({}, ctx);
@@ -341,7 +341,7 @@ export async function createProject(ctx, model, name) {
   );
 }
 
-export async function privateSession(ctx, model, name) {
+async function privateSession(ctx, model, name) {
   const { workspace } = await createProject(ctx, model, "Atelier · " + name);
   const project = await access(ctx, workspace);
   const made = await project.makeWorkspace(
