@@ -21,6 +21,7 @@ jobs:
       - name: Create painting, director and customization projects in Pi
         run: npm run test:pi
       - name: Install on a clean Windows Pi
+        if: ${{ !cancelled() }}
         shell: pwsh
         run: |
           $pi = Join-Path $env:RUNNER_TEMP 'Atelier Test Pi'

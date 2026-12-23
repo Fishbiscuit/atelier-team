@@ -20,7 +20,11 @@ test("Pi places painting and private projects on the host filesystem", async (t)
     if (file.isFile() && /\.(js|tsx?|css|json)$/.test(file.name))
       await copyFile(join(source, file.name), join(root, file.name));
   }
-  const server = await testServer({ plugins: [root, TEST_MODEL_PROVIDER] }, context);
+  const server = await testServer({
+    plugins: [root, TEST_MODEL_PROVIDER],
+    // Pi does not support SSH hosts on Windows. Atelier uses This Device only.
+    leaveOut: process.platform === "win32" ? ["ssh"] : [],
+  }, context);
   try {
     const user = await owner(server, context);
     const client = await server.client(user, context);
