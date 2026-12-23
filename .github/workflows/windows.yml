@@ -36,7 +36,7 @@ jobs:
             & $cli --dir $pi plugin install $plugin --yes
             if ($LASTEXITCODE) { throw "Install failed" }
             $installed = & $cli --dir $pi plugin list
-            if (!($installed -match 'fishbiscuit\.studio\s+on\s+.*0\.1\.1')) { throw "Plugin not active" }
+            if (!($installed -match 'fishbiscuit\.studio\s+on\s+.*0\.1\.2')) { throw "Plugin not active" }
           } finally {
             & $cli --dir $pi stop
           }

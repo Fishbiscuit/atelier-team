@@ -18,10 +18,10 @@ Connect a tool-capable vision model in Pi and confirm it answers a normal messag
 
 Save any active painting before changing plugins. Review the source, then install the tagged release.
 
-**Upgrading from the v0.1.0 Git tag?** Run `pi-roam plugin remove git:github.com/Fishbiscuit/atelier-team@v0.1.0` first. Skip this step for a fresh install. If you installed from a local folder, back up any customizations and update that folder instead.
+**Upgrading from a Git tag?** Run `pi-roam plugin remove git:github.com/Fishbiscuit/atelier-team@v0.1.1` first, substituting your installed tag. Skip this step for a fresh install. If you installed from a local folder, back up any customizations and update that folder instead.
 
 ```sh
-pi-roam plugin install git:github.com/Fishbiscuit/atelier-team@v0.1.1
+pi-roam plugin install git:github.com/Fishbiscuit/atelier-team@v0.1.2
 ```
 
 For a named Pi, add `--pi NAME` immediately after `pi-roam`. To edit the plugin with Pi, use a local copy instead. Unzip the release into a permanent folder and run these commands in the folder containing `plugin.json`.
@@ -63,17 +63,19 @@ Open **Ask the Art Director** beside the painting brief. The model picker inside
 
 ## How the team paints
 
-For an original brief the lead proposes a composition, then the artists draw their layers concurrently. The screen shows their assignments, elapsed time and each completed sketch as it arrives. The combined draft keeps the planned depth order. Live brushwork begins on a fresh canvas. Reasoning models start at Medium. The selected style takes priority over medium names in the brief. The app combines them into a guide. For an upload or confirmed gallery choice the image itself is the guide except in Cubism, where each artist sees the reference and draws a new layer. An original composition depends on the models’ drawing ability.
+In all six brush styles, everyone sketches from the brief or reference while the lead also plans. Watch the shared canvas and each artist’s thumbnail. Completed lines appear as Pi streams them. If a provider returns a whole sketch at once, Atelier draws its paths in sequence alongside the other artists. Each teammate uses an extra opening turn, which can increase model usage.
+
+For original scenes and Cubism the team then develops the composition together in depth order. Their combined study guides the brushwork. Other styles use the selected reference directly when available. Reasoning models start at Medium. The selected style takes priority over medium names in the brief.
 
 The lead inspects the guide and assigns each artist subjects, colors and focal points that can overlap. The app routes those assignments to each session. Each artist chooses direction, curvature, bristles, length, brightness and how closely to follow contours. Before the second pass each sends a native Pi message to a teammate. Everyone sees the shared canvas before the final corrections.
 
-The browser samples colors and contours from the guide and turns the artists’ plans into individual brushstrokes on blank linen. Each stroke goes to a painter based on pigment and proximity to their subjects. The coordinator spreads dominant pigments and repeated forms across the roster. If a painter deviates by more than 4% of their fair share, the studio moves strokes to the closest available alternative until counts balance within one stroke for that pass. This balances marks, not model usage. All painters contribute to every drawing update in each of three passes. The canvas pauses between passes while the models plan. The recording starts at the first mark and includes the colored pointers and counters. The PNG omits them and is 1600 pixels on its longest side.
+The browser samples colors and contours from the guide and turns the artists’ plans into individual brushstrokes over the sketch. Each stroke goes to a painter based on pigment and proximity to their subjects. The coordinator spreads dominant pigments and repeated forms across the roster. If a painter deviates by more than 4% of their fair share, the studio moves strokes to the closest available alternative until counts balance within one stroke for that pass. This balances marks, not model usage. All painters contribute to every drawing update in each of three passes. The canvas pauses between passes while the models plan. The recording starts at the first mark and includes the colored pointers and counters. The PNG omits them and is 1600 pixels on its longest side.
 
 ## Larger brush teams
 
 Each artist uses a separate Pi session. After the lead assigns subjects, Atelier submits every artist’s plan concurrently for each pass. The middle pass connects everyone in a single circle. Each painter sends one suggestion to the next and receives one from the previous painter. All brushes start together once every plan is ready.
 
-Peak simultaneous Pi requests counts submitted turns still awaiting a result in each pass. Providers can queue requests internally. Shared frames counts canvas updates where every artist contributed. The video begins with the first brushstroke. Recordings for nine or more artists show incoming peer notes between passes. Up to twelve artists get named video cursors, then the recording switches to numbers. The roster has no fixed brush-team cap. Practical limits include model context, session quotas, memory and available strokes. Try a small team first.
+Peak simultaneous Pi requests counts submitted turns still awaiting a result in each pass. Providers can queue requests internally. Shared frames counts canvas updates where every artist contributed. The video begins with the first sketch line. Recordings for nine or more artists show incoming peer notes between passes. Up to twelve artists get named video cursors, then the recording switches to numbers. The roster has no fixed brush-team cap. Practical limits include model context, session quotas, memory and available strokes. Try a small team first.
 
 ## Gallery
 

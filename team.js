@@ -120,7 +120,7 @@ export async function paint(
         },
         ctx,
       );
-      for (const artist of team) {
+      await together(team, async (artist) => {
         const made = await project.makeWorkspace(
           {
             kind: SessionWorkspace.name,
@@ -132,7 +132,7 @@ export async function paint(
         artist.id = sessionOf(made.workspace);
         artist.status = "In studio";
         show();
-      }
+      });
     });
     if (oil) {
       started = true;

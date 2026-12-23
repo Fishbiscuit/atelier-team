@@ -1,4 +1,4 @@
-import { drawSketch, readyLayers } from "./composition.js";
+import { drawSketch } from "./composition.js";
 import { CodingApp } from "@earendil-works/pi-roam/v1/coding";
 import { Director } from "./director.tsx";
 import { scream, pearlHill } from "./demos.js";
@@ -130,52 +130,19 @@ function LayerThumbnail({ layer, layout }) {
   }, [layer, layout]);
   return <canvas ref={canvas} aria-label="Individual sketch" />;
 }
-function SketchPreview({ team }) {
-  const preview = useRef(null);
+function SketchProgress({ team, paths }) {
   const [start] = useState(() => Date.now());
   const [seconds, tick] = useState(0);
   useEffect(() => {
-    const timer = setInterval(
-      () => tick(Math.floor((Date.now() - start) / 1000)),
-      1000,
-    );
+    const timer = setInterval(() => tick(Math.floor((Date.now() - start) / 1000)), 1000);
     return () => clearInterval(timer);
   }, [start]);
-  const layout = team[0].layout;
-  const done = team.filter((a) => a.sketch).length;
-  const planning = layout && done < team.length;
-  const ready = team.filter((a) => a.status.startsWith("Ready")).length;
-  useLayoutEffect(() => {
-    if (done && layout)
-      drawSketch(
-        preview.current,
-        layout.plan,
-        readyLayers(team),
-        layout.width,
-        layout.height,
-      );
-  }, [done, layout]);
-  const label = planning
-    ? done + " of " + team.length + " sketches ready"
-    : ready
-      ? ready + " of " + team.length + " brushes ready"
-      : team[0].status;
+  const active = team.filter(a => a.sketch?.paths.length).length;
   return (
-    <div className={styles.waiting}>
-      {done > 0 && <canvas aria-label="Combined draft" ref={preview} />}
-      <div className={done ? styles.sketchCaption : styles.sketchCenter}>
-        <span role="status">{label}</span>
-        <small>
-          {Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}{" "}
-          elapsed ·{" "}
-          {planning
-            ? "Layers appear as artists finish"
-            : done
-              ? "Draft · preparing live brushes"
-              : "Preparing the shared canvas"}
-        </small>
-      </div>
-    </div>
+    <span>
+      {paths ? active + "/" + team.length + " artists · " + paths + " sketch paths" : team[0].status}
+      {" · "}{Math.floor(seconds / 60)}:{String(seconds % 60).padStart(2, "0")}
+    </span>
   );
 }
 function save(blob, name) {
@@ -527,7 +494,7 @@ function Studio() {
           {a.name}
           {watching && (
             <small>
-              {live && marks?.tips?.[i] ? marks.phase : a.status}
+              {live && marks?.total && marks?.tips?.[i] ? marks.phase : a.status}
               {live && marks?.counts?.[i]
                 ? " · " + marks.counts[i].toLocaleString()
                 : ""}
@@ -585,23 +552,9 @@ function Studio() {
     let brush;
     try {
       const signal = ctrl.current.signal;
-      const oilRun = async (...args) => {
-        await paintOil(
-          ...args,
-          async (studyBlob, tasks) => {
-            brush = await studio(
-              studyBlob,
-              canvas.current,
-              artists,
-              signal,
-              display,
-              tasks,
-              style,
-            );
-            return brush;
-          },
-          style,
-        );
+      const oilRun = async (run, session, brief, image, deadline, notify) => {
+        brush = await studio(image, canvas.current, session.team, deadline, display, style, notify);
+        await paintOil(run, session, brief, image, deadline, notify, brush, style);
         finish(await brush.finish());
       };
       await paint(
@@ -967,9 +920,6 @@ function Studio() {
             <div>
               <div style={{ position: "relative", overflow: "hidden" }}>
                 <canvas width={1600} height={1200} ref={canvas} />
-                {live && running && !marks?.total && (
-                  <SketchPreview team={state.team} />
-                )}
                 {(live ? running : index < total) &&
                   Object.entries(live ? marks?.tips || {} : tips).map(
                     ([i, xy]) => (
@@ -1062,7 +1012,7 @@ function Studio() {
                 )}
                 <small>
                   {live && running && !total
-                    ? "Waiting for the first brush pass"
+                    ? <SketchProgress team={state.team} paths={marks?.paths} />
                     : live
                       ? total.toLocaleString() +
                         " strokes · " +
@@ -1105,7 +1055,7 @@ function Studio() {
                           )}
                           <b style={{ color: artistColor(i) }}>{a.name}</b> ·{" "}
                           {a.sketch
-                            ? a.sketch.paths.length + " paths drawn"
+                            ? a.status + " · " + a.sketch.paths.length + " paths"
                             : a.status}
                           <small>{a.assignment || a.sketchTask}</small>
                         </div>

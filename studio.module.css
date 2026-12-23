@@ -105,17 +105,6 @@
   width: 100%;
   display: block;
 }
-.atelier .waiting {
-  position: absolute;
-  inset: 0;
-  display: grid;
-  place-content: center;
-  text-align: center;
-  gap: 10px;
-  font: 32px Georgia;
-  background: #232720;
-  color: #ffd8aa;
-}
 .atelier .tag {
   position: absolute;
   transform: translate(10px, 17px);
@@ -622,35 +611,6 @@
   .atelier .composer .row button {
     padding: 9px 13px;
   }
-}
-.atelier .split .waiting canvas {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
-  object-fit: contain;
-}
-.atelier .sketchCaption,
-.atelier .sketchCenter {
-  font: 16px/1.45 system-ui;
-  padding: 12px 16px;
-}
-.atelier .sketchCenter span {
-  font: 28px Georgia;
-}
-.atelier .sketchCaption {
-  position: absolute;
-  bottom: 10px;
-  left: 10px;
-  right: 10px;
-  background: #151712ec;
-  text-align: left;
-  border-radius: 8px;
-}
-.atelier .waiting small {
-  font-variant-numeric: tabular-nums;
-  color: #ddd9c9;
-  margin-top: 4px;
 }
 .atelier .sketchList {
   max-height: 41vh;

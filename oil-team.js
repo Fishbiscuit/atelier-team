@@ -1,3 +1,4 @@
+import { opening, partialText } from "./sketch.js";
 import { together, peerRoute } from "./roster.js";
 import { assignSubjects } from "./subjects.js";
 import { originalStudy } from "./composition.js";
@@ -12,7 +13,7 @@ export async function paintOil(
   reference,
   deadline,
   show,
-  createBrush,
+  engine,
   style,
 ) {
   const team = state.team,
@@ -23,21 +24,16 @@ export async function paintOil(
   const nextIndex = peerRoute(n);
   const previous = nextIndex.map((_, i) => (i + n - 1) % n);
   let pending = 0,
-    stage = -1,
-    engine;
+    stage = -1;
   state.peaks = [0, 0, 0];
-  // Collect a complete pass before awaiting any renderer promises.
-  const each = async (fn) => {
-    const plans = await together(team, fn);
-    await Promise.all(
-      plans.map(async ({ i, pass, text }) => {
-        await engine.enqueue(i, pass, text);
-        team[i].status = pass === 2 ? "Finished" : "Pass complete";
-        show();
-      }),
-    );
-  };
-  async function turn(i, prompt, image, exchange = false) {
+  // Queue plans independently. The shared clock advances every brush together.
+  const each = fn => together(team, async (artist, i) => {
+    const { pass, text } = await fn(artist, i);
+    await engine.enqueue(i, pass, text);
+    artist.status = pass === 2 ? "Finished" : "Pass complete";
+    show();
+  });
+  async function turn(i, prompt, image, exchange = false, preview) {
     const a = team[i];
     return run(async (ctx) => {
       const f = await feed(ctx, a.id),
@@ -61,6 +57,7 @@ export async function paintOil(
         (v) => {
           if (!v) return false;
           try {
+            if (preview) preview(partialText(v));
             for (const e of v.entries.slice(marks[i])) {
               marks[i]++;
               const by = inputAuthor(e),
@@ -120,9 +117,9 @@ export async function paintOil(
   }
   const study =
     style === "Cubism"
-      ? await originalStudy(team, subject, turn, show, true, reference, style)
+      ? await originalStudy(team, subject, turn, show, true, reference, style, engine)
       : reference ||
-        (await originalStudy(team, subject, turn, show, false, null, style));
+        (await originalStudy(team, subject, turn, show, false, null, style, engine));
   team.forEach(
     (a, i) => (a.status = i ? "Waiting for assignments" : "Assigning subjects"),
   );
@@ -137,17 +134,20 @@ export async function paintOil(
     '. Return JSON only {"tasks":[{"task":"short concrete assignment, max 9 words","targets":[[42,53,10,18,"#ab8952"]]}]}. Exactly ' +
     n +
     ' tasks in roster order. Each has 4–7 targets [centerX,centerY,radiusX,radiusY,"#rrggbb"] using percentages 0..100 from upper left, dominant local pigment. Distribute workload. No tools.';
-  const tasks = await assignSubjects(team, director, study, turn, () => {
+  const coordinate = send => assignSubjects(team, director, study, send, () => {
     team[0].status = "Rebuilding assignments";
     show();
   });
 
+  const tasks = reference && style !== "Cubism"
+    ? await opening(team, subject, study, style, turn, engine, show, coordinate)
+    : await coordinate(turn);
   tasks.forEach((t, i) => {
     team[i].assignment = t.task;
     state.notes.push({ from: 0, to: i, content: t.task, assignment: true });
   });
   show();
-  engine = await createBrush(study, tasks);
+  await engine.prepare(study, tasks);
   stage = 0;
   async function layer(i, pass, prompt, image) {
     const artist = team[i];

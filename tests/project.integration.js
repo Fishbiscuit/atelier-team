@@ -8,6 +8,7 @@ import { BACKGROUND_CONTEXT as context } from "@earendil-works/pi-roam/v1";
 import { ids, owner, testServer, TEST_MODEL_PROVIDER, testModelProvider } from "@earendil-works/pi-roam/v1/testing";
 import { ProjectFolders } from "../plugin.ts";
 import { Things } from "@earendil-works/pi-roam/v1/server";
+import { paintOil } from "../oil-team.js";
 import { paint, direct, proposeChange } from "../team.js";
 
 test("Pi places painting and private projects on the host filesystem", async (t) => {
@@ -53,6 +54,29 @@ test("Pi places painting and private projects on the host filesystem", async (t)
     assert.ok(started);
     assert.equal(await direct(client, model, {}, "A garden", signal), "Ready to paint.");
     assert.ok(await proposeChange(client, model, "Enlarge the brushes"));
+    // Exercise the actual Pi conversation feed up to the end of the opening.
+    const reply = JSON.stringify({
+      paths: [["#334455", "M4 4L50 50", 3, 0.6]],
+      scene: "garden", top: "#123456", bottom: "#654321", parts: ["sky", "trees"],
+    });
+    const drawing = await testModelProvider(server, {
+      workspace, by: user, script: [reply],
+    }, context);
+    const seen = new Set();
+    const stop = Error("End of opening");
+    const engine = {
+      width: 800, height: 600,
+      offer(i, layer, final) {
+        if (final && layer.paths.length) seen.add(i);
+      },
+      async flush() {},
+      refine() { throw stop; },
+    };
+    await paint(client, artists.map(a => ({ ...a, role: "landscape", model: { ...model, provider: drawing } })),
+      "A garden", null, signal, () => {}, async (...args) => {
+        await assert.rejects(paintOil(...args, engine, "Oil"), e => e === stop);
+      });
+    assert.deepEqual([...seen].sort(), [0, 1]);
     assert.deepEqual(server.errors, []);
   } finally {
     await server.close(context);

@@ -1,3 +1,9 @@
+## [0.1.2]
+
+- Start every artist’s opening sketch alongside the coordinator in all six brush styles.
+- Show validated paths, artist cursors and thumbnails as sketches arrive. Keep the sketch on the canvas under the first paint pass.
+- Record from the first sketch line. Keep all brushes moving together in every frame of each paint pass.
+
 ## [0.1.1]
 
 - Create private projects in Pi’s own scratch storage on the server for painting, Art Director and Customize.
