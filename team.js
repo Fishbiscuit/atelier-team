@@ -1,3 +1,4 @@
+import { ProjectFolders } from "./plugin.ts";
 import { together, requireModel } from "./roster.js";
 import {
   PI_WORKSPACE,
@@ -108,15 +109,7 @@ export async function paint(
   let started = false;
   try {
     await run(async (ctx) => {
-      const root = await access(ctx, PI_WORKSPACE);
-      const { workspace } = await root.makeWorkspace(
-        {
-          kind: Project.name,
-          name: state.title,
-          input: { folder: "/tmp", private: true, model: team[0].model },
-        },
-        ctx,
-      );
+      const { workspace } = await createProject(ctx, team[0].model, state.title);
       const project = await access(ctx, workspace);
       // An override creates a distinct native agent network before any inbox is opened.
       await project.makeThing(
@@ -338,16 +331,18 @@ export async function direct(host, model, session, prompt, signal) {
   );
 }
 
-async function privateSession(ctx, model, name) {
+export async function createProject(ctx, model, name) {
   const root = await access(ctx, PI_WORKSPACE);
-  const { workspace } = await root.makeWorkspace(
-    {
-      kind: Project.name,
-      name: "Atelier · " + name,
-      input: { folder: "/tmp", private: true, model },
-    },
+  const folders = await ctx.get(ProjectFolders, {});
+  const folder = await folders.create({}, ctx);
+  return root.makeWorkspace(
+    { kind: Project.name, name, input: { folder, private: true, model } },
     ctx,
   );
+}
+
+export async function privateSession(ctx, model, name) {
+  const { workspace } = await createProject(ctx, model, "Atelier · " + name);
   const project = await access(ctx, workspace);
   const made = await project.makeWorkspace(
     {

@@ -1,7 +1,7 @@
 {
   "name": "fishbiscuit.studio",
   "title": "Atelier Team",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Paint together with a team of Pi Roam agents using native agent-to-agent messages.",
   "icon": "group",
   "requires": [

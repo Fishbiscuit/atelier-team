@@ -1,0 +1,22 @@
+name: Windows
+on:
+  push:
+    branches: [main, windows-support]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  native:
+    runs-on: windows-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '26.x'
+      - name: Install Pi Roam SDK
+        run: npm install --no-audit --no-fund --no-package-lock
+      - run: npm test
+      - run: npm exec --offline -- pi-roam plugin check .
+      - name: Create painting, director and customization projects in Pi
+        run: npm run test:pi

@@ -1,3 +1,8 @@
+## [0.1.1]
+
+- Create private projects in Pi’s own scratch storage on the server for painting, Art Director and Customize.
+- Test project creation on native Windows.
+
 ## [0.1.0]
 
 - Preview each sketch and the shared draft as layers arrive. Use Medium reasoning and preserve fine contours in the detail pass.
