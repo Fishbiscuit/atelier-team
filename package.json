@@ -1,0 +1,16 @@
+{
+  "name": "fishbiscuit.studio",
+  "version": "0.1.0",
+  "type": "module",
+  "private": true,
+  "peerDependencies": {
+    "@earendil-works/pi-roam": "^1.10.0"
+  },
+  "scripts": {
+    "test": "node --test tests/*.test.js"
+  },
+  "devDependencies": {
+    "@earendil-works/pi-roam": "1.10.0"
+  },
+  "license": "MIT"
+}

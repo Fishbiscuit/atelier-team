@@ -1,0 +1,759 @@
+.atelier {
+  height: 100%;
+  overflow: auto;
+  background: #161815;
+  color: #f5efdd;
+  font: 15px/1.45 system-ui;
+  color-scheme: dark;
+}
+.atelier * {
+  box-sizing: border-box;
+}
+.atelier main {
+  max-width: 1250px;
+  margin: auto;
+  padding: clamp(16px, 2.4vw, 36px);
+}
+.atelier header,
+.atelier nav,
+.atelier .row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.atelier h1 {
+  font: normal clamp(36px, 5vw, 62px)/1 Georgia;
+  margin: 0 auto 0 0;
+  letter-spacing: -2px;
+}
+.atelier h2 {
+  font: normal 25px Georgia;
+  margin: 24px 0 12px;
+}
+.atelier small {
+  display: block;
+  color: #bcbdae;
+  font-size: 13px;
+}
+.atelier button,
+.atelier select,
+.atelier input,
+.atelier textarea {
+  background: #232620;
+  border: 1px solid #43473f;
+  border-radius: 9px;
+  color: inherit;
+  padding: 10px 12px;
+  font: inherit;
+  min-width: 0;
+}
+.atelier button {
+  cursor: pointer;
+}
+.atelier button:hover {
+  border-color: #f6b887;
+}
+.atelier button:disabled {
+  opacity: 0.45;
+  cursor: default;
+}
+.atelier .primary {
+  background: #ffb78a;
+  color: #211b15;
+  border: 0;
+  font-weight: 650;
+  padding: 13px 24px;
+}
+.atelier .split {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(300px, 36%);
+  gap: 4vw;
+  margin-top: 18px;
+}
+.atelier textarea {
+  width: 100%;
+  resize: vertical;
+  margin: 12px 0;
+  font: 22px/1.4 Georgia;
+}
+.atelier .person {
+  border-top: 1px solid #41443b;
+  padding: 12px 0;
+}
+.atelier select {
+  width: 100%;
+  margin-top: 8px;
+  font-size: 14px;
+}
+.atelier .row input {
+  flex: 1;
+  width: 90px;
+}
+.atelier .row input + input {
+  flex: 2;
+}
+.atelier nav {
+  margin-top: 18px;
+}
+.atelier .note {
+  border-top: 1px solid #41443b;
+  padding: 12px 0;
+  overflow-wrap: anywhere;
+}
+.atelier canvas {
+  width: 100%;
+  display: block;
+}
+.atelier .waiting {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  gap: 10px;
+  font: 32px Georgia;
+  background: #232720;
+  color: #ffd8aa;
+}
+.atelier .tag {
+  position: absolute;
+  transform: translate(10px, 17px);
+  padding: 6px 13px;
+  font: bold clamp(15px, 1.5vw, 22px) system-ui;
+  line-height: 1.2;
+  z-index: 2;
+  color: #161713;
+  max-width: 23%;
+  pointer-events: none;
+  border: 2px solid #111;
+  border-radius: 12px;
+  filter: drop-shadow(0 3px 3px #0006);
+}
+.atelier .tag::before {
+  content: "";
+  position: absolute;
+  left: -12px;
+  top: -19px;
+  width: 32px;
+  height: 33px;
+  background: var(--ink);
+  clip-path: polygon(0 0, 100% 34%, 52% 52%, 30% 100%);
+}
+@media (max-width: 780px) {
+  .atelier .split {
+    grid-template-columns: 1fr;
+  }
+  .atelier .split > div {
+    min-width: 0;
+  }
+}
+.atelier .study {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  background: #292b25;
+  padding: 14px;
+  border-radius: 12px;
+  margin-bottom: 18px;
+  flex-wrap: wrap;
+}
+.atelier .study img {
+  max-width: 170px;
+  max-height: 155px;
+  border-radius: 4px;
+}
+.atelier .study > div {
+  flex: 1;
+  min-width: 180px;
+}
+.atelier .study .row {
+  margin-top: 12px;
+}
+.atelier h1 {
+  font-size: clamp(32px, 4vw, 48px);
+}
+.atelier h2 {
+  font-size: 22px;
+  margin: 16px 0 10px;
+}
+.atelier .gallery {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 16px;
+}
+.atelier .gallery button {
+  text-align: left;
+  padding: 0 0 8px;
+  overflow: hidden;
+  background: none;
+  border: 1px solid transparent;
+  transition:
+    background 0.18s,
+    border-color 0.18s;
+}
+.atelier .gallery img {
+  width: 100%;
+  height: clamp(100px, 13vw, 172px);
+  object-fit: cover;
+  display: block;
+  margin-bottom: 8px;
+  border-radius: 7px;
+  transition: filter 0.2s;
+}
+.atelier .gallery button:hover img {
+  filter: brightness(1.16);
+}
+.atelier .gallery strong,
+.atelier .gallery small {
+  margin: 0 9px;
+}
+.atelier .gallery strong {
+  font: normal clamp(16px, 1.55vw, 21px) Georgia;
+}
+.atelier button[aria-pressed="true"] {
+  background: #392f26;
+  color: #ffc497;
+  border-color: #eeaa7e;
+}
+.atelier .split {
+  margin-top: 8px;
+  grid-template-columns: minmax(0, 1.25fr) minmax(340px, 1fr);
+  gap: 3vw;
+}
+.atelier textarea {
+  margin: 0;
+  font-size: 18px;
+}
+.atelier .choices,
+.atelier .roster {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.atelier .choices button,
+.atelier .roster button {
+  padding: 6px 11px;
+  font-size: 14px;
+  border-radius: 7px;
+}
+.atelier .roster {
+  margin: 12px 0;
+  max-height: 32vh;
+  overflow: auto;
+  align-content: start;
+}
+.atelier .roster button {
+  max-width: 100%;
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+.atelier .roster i {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  margin-right: 6px;
+}
+.atelier .roster small {
+  font-size: 11px;
+}
+.atelier .inspector {
+  border-top: 1px solid #484943;
+  padding: 10px 0;
+}
+.atelier .inspector .row {
+  margin-top: 5px;
+}
+.atelier .chat {
+  max-height: 65vh;
+  overflow: auto;
+}
+.atelier .split > div {
+  min-width: 0;
+}
+.atelier select {
+  height: 39px;
+  padding: 6px 9px;
+}
+.atelier canvas {
+  max-height: 68vh;
+  object-fit: contain;
+}
+.atelier .split:has(canvas) > div:first-child > div:first-child {
+  width: fit-content;
+  max-width: 100%;
+  margin: auto;
+}
+.atelier .split:has(canvas) canvas {
+  width: auto;
+  max-width: 100%;
+  height: auto;
+}
+@media (max-width: 780px) {
+  .atelier .split {
+    grid-template-columns: 1fr;
+    gap: 10px;
+  }
+  .atelier .gallery {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 9px;
+  }
+  .atelier .gallery strong {
+    display: block;
+  }
+  .atelier .gallery img {
+    height: 100px;
+  }
+}
+.atelier header {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  background: #161815;
+  padding: 9px 0;
+}
+.atelier main {
+  padding-top: 10px;
+}
+.atelier .gallery img {
+  height: clamp(94px, 17vh, 172px);
+}
+@media (max-width: 600px) {
+  .atelier header {
+    gap: 6px;
+  }
+  .atelier .primary {
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+  .atelier .gallery img {
+    height: 94px;
+  }
+  .atelier .gallery strong {
+    font-size: 15px;
+  }
+}
+.atelier .tag[data-left="yes"]::before {
+  left: auto;
+  right: -12px;
+  transform: scaleX(-1);
+}
+.atelier .tag {
+  white-space: nowrap;
+  max-width: none;
+}
+.atelier .roster small {
+  font-variant-numeric: tabular-nums;
+}
+.atelier .director {
+  margin: 16px 0 0;
+}
+.atelier .director > div + div {
+  padding: 12px 0;
+  border-bottom: 1px solid #474940;
+}
+.atelier .director textarea {
+  margin: 10px 0;
+  font: 15px/1.4 system-ui;
+}
+.atelier .history {
+  position: relative;
+  max-height: 210px;
+  overflow: auto;
+  overflow-wrap: anywhere;
+}
+.atelier .director p {
+  margin: 3px 0 11px;
+}
+.atelier .history b,
+.atelier a {
+  color: #ffc497;
+}
+.atelier .proposal {
+  background: #232620;
+  padding: 12px;
+  border-left: 2px solid #ffc497;
+  margin: 8px 0;
+}
+.atelier .match {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+  margin-top: 14px;
+}
+.atelier .match img {
+  width: 32%;
+  max-height: 160px;
+  object-fit: contain;
+}
+.atelier .match a {
+  display: block;
+  font-size: 13px;
+  margin: 6px 0;
+}
+.atelier .director button {
+  padding: 7px 11px;
+  font-size: 14px;
+}
+.atelier .director small {
+  margin-top: 5px;
+}
+.atelier .start,
+.atelier .teamHeading,
+.atelier .briefHeading,
+.atelier .panelTop,
+.atelier .modelRow,
+.atelier .upload {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  justify-content: space-between;
+}
+.atelier .briefHeading,
+.atelier .teamHeading {
+  margin: 18px 0 12px;
+  min-height: 36px;
+  flex-wrap: wrap;
+}
+.atelier .briefHeading h2,
+.atelier .teamHeading h2,
+.atelier .director {
+  margin: 0;
+}
+.atelier .director > .choices button {
+  background: transparent;
+  color: #ffc497;
+  border: 0;
+  padding: 6px 4px;
+}
+.atelier .director > .choices button:hover {
+  text-decoration: underline;
+}
+.atelier .director > .choices {
+  gap: 14px;
+}
+.atelier .modelLabel {
+  display: block;
+  margin-top: 16px;
+  font-size: 13px;
+  color: #bcbdae;
+}
+.atelier .modelLabel select,
+.atelier .modelRow select {
+  color: #f5efdd;
+}
+.atelier .upload {
+  margin: 18px 0;
+  position: relative;
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.atelier .upload span {
+  cursor: pointer;
+  color: #ffc497;
+  font-size: 14px;
+}
+.atelier .upload small {
+  flex: 1 1 205px;
+}
+.atelier .upload:focus-within span {
+  outline: 2px solid #ffc497;
+}
+.atelier .upload .file {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  clip-path: inset(50%);
+  padding: 0;
+}
+.atelier .hint {
+  margin-top: 10px;
+}
+.atelier .panel {
+  width: min(640px, 96vw);
+  height: min(700px, 92dvh);
+  max-height: 96dvh;
+  max-width: 96vw;
+  padding: 0;
+  border: 1px solid #505348;
+  border-radius: 16px;
+  background: #191b17;
+  color: inherit;
+  overflow: hidden;
+  box-shadow: 0 25px 100px #0007;
+}
+.atelier .panel[open] {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr);
+}
+.atelier .panel::backdrop {
+  background: #070905b8;
+  backdrop-filter: blur(4px);
+}
+.atelier .panelTop {
+  padding: 14px 18px;
+  gap: 4px;
+  border-bottom: 1px solid #41443b;
+}
+.atelier .panelTop button {
+  border: 0;
+  background: transparent;
+  color: #bcbdae;
+}
+.atelier .panelTop .close {
+  margin-left: auto;
+  font-size: 24px;
+  line-height: 1;
+}
+.atelier .dialogBody,
+.atelier .results {
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-height: 0;
+  padding: 0 22px;
+}
+.atelier .results {
+  grid-template-rows: auto minmax(0, 1fr);
+  padding-top: 18px;
+}
+.atelier .modelRow {
+  font-size: 13px;
+  color: #bcbdae;
+  padding: 12px 0;
+}
+.atelier .modelRow select {
+  margin: 0;
+  flex: 1;
+  max-width: 300px;
+}
+.atelier .history {
+  max-height: none;
+  overscroll-behavior: contain;
+  padding: 12px 4px 16px 0;
+  scrollbar-gutter: stable;
+}
+.atelier .welcome {
+  max-width: 430px;
+  margin: 5vh auto 0;
+  text-align: center;
+  color: #c4c5b7;
+}
+.atelier .welcome h2 {
+  font-size: 28px;
+  color: #f5efdd;
+}
+.atelier .composer {
+  padding: 12px 0 18px;
+  border-top: 1px solid #41443b;
+}
+.atelier .composer textarea {
+  margin: 0 0 6px;
+  resize: none;
+  display: block;
+}
+.atelier .composer .row {
+  flex-direction: row-reverse;
+  justify-content: space-between;
+  flex-wrap: nowrap;
+}
+.atelier .composer .row button {
+  white-space: nowrap;
+  padding: 9px 20px;
+}
+.atelier .panel [role="alert"] {
+  color: #ffaf82;
+}
+.atelier:has(dialog[open]) {
+  overflow: hidden;
+}
+.atelier :focus-visible {
+  outline: 2px solid #ffb78a;
+  outline-offset: 2px;
+}
+@media (max-width: 650px) {
+  .atelier .start small {
+    display: none;
+  }
+  .atelier .panelTop {
+    padding: 8px;
+  }
+  .atelier .panelTop button {
+    padding: 7px;
+    font-size: 13px;
+  }
+  .atelier .dialogBody,
+  .atelier .results {
+    padding-inline: 14px;
+  }
+  .atelier .modelRow select {
+    max-width: 65%;
+  }
+  .atelier .briefHeading {
+    gap: 4px;
+  }
+}
+
+.atelier .panelTop button[aria-pressed="true"] {
+  color: #ffc497;
+  background: #392f26;
+}
+.atelier .composer textarea {
+  margin-bottom: 12px;
+}
+.atelier .history button {
+  white-space: normal;
+  overflow-wrap: anywhere;
+  max-width: 100%;
+}
+@media (max-width: 500px) {
+  .atelier .modelRow {
+    gap: 6px;
+    font-size: 12px;
+  }
+  .atelier .modelRow select {
+    max-width: none;
+    font-size: 13px;
+    padding-inline: 4px;
+  }
+  .atelier .composer .row small {
+    font-size: 12px;
+  }
+  .atelier .composer .row button {
+    padding: 9px 13px;
+  }
+}
+.atelier .split .waiting canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+.atelier .sketchCaption,
+.atelier .sketchCenter {
+  font: 16px/1.45 system-ui;
+  padding: 12px 16px;
+}
+.atelier .sketchCenter span {
+  font: 28px Georgia;
+}
+.atelier .sketchCaption {
+  position: absolute;
+  bottom: 10px;
+  left: 10px;
+  right: 10px;
+  background: #151712ec;
+  text-align: left;
+  border-radius: 8px;
+}
+.atelier .waiting small {
+  font-variant-numeric: tabular-nums;
+  color: #ddd9c9;
+  margin-top: 4px;
+}
+.atelier .sketchList {
+  max-height: 41vh;
+  overflow: auto;
+}
+.atelier .sketchList small {
+  margin-top: 4px;
+}
+.atelier .sketchList .note {
+  display: flow-root;
+}
+.atelier .split:has(canvas) .sketchList canvas {
+  float: right;
+  width: 24%;
+  height: 68px;
+  margin-left: 10px;
+  object-fit: contain;
+}
+.atelier .modelControls {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(104px, 32%);
+  gap: 10px;
+  width: 100%;
+  margin: 14px 0 7px;
+}
+.atelier .modelControls label {
+  font-size: 13px;
+  color: #bcbdae;
+  min-width: 0;
+}
+.atelier .modelControls select {
+  display: block;
+  color: #f5efdd;
+  margin: 4px 0 0;
+  max-width: 100%;
+  width: 100%;
+}
+.atelier .modelRow .modelControls {
+  margin: 0;
+}
+.atelier .demoHeading {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+}
+.atelier .configure {
+  background: none;
+  border: 0;
+  color: #ffc497;
+  padding: 6px 0;
+  font-size: 14px;
+}
+.atelier .configure:hover {
+  text-decoration: underline;
+}
+.atelier .customize {
+  width: min(520px, 94vw);
+  background: #191b17;
+  color: inherit;
+  border: 1px solid #505348;
+  border-radius: 14px;
+  padding: 22px;
+}
+.atelier .customize::backdrop {
+  background: #070905b8;
+  backdrop-filter: blur(4px);
+}
+.atelier .customize h2 {
+  margin: 0 auto 0 0;
+  font-size: 26px;
+}
+.atelier .customize textarea {
+  font: 15px/1.45 system-ui;
+  margin: 4px 0;
+}
+.atelier .customize p {
+  font-size: 14px;
+  color: #d2cfc2;
+}
+.atelier .customize p[role="alert"] {
+  color: #ffaf82;
+}
+.atelier .customize {
+  width: min(565px, 94vw);
+  max-height: 92dvh;
+  overflow: auto;
+  overscroll-behavior: contain;
+}
+.atelier .customize .choices {
+  margin: 12px 0 6px;
+}
+.atelier .customize details {
+  margin: 0 0 18px;
+  font-size: 14px;
+}
+.atelier .customize summary {
+  cursor: pointer;
+  color: #ffc497;
+}
+.atelier .customize ol {
+  padding-left: 22px;
+  color: #d2cfc2;
+}
+.atelier .customize li + li {
+  margin-top: 7px;
+}
